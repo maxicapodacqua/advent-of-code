@@ -15,8 +15,9 @@ for await (const line of handle.readLines()) {
 }
 
 const sorted = new Map([...freqMap.entries()].sort((a, b) => b[1] - a[1]));
+const top = [...sorted].slice(0, 3);
 
-const final = [...sorted].slice(0,3).reduce((acc, curr) => {
+const final = top.reduce((acc, curr) => {
     acc *= curr[0]
     return acc
 }, 1);
